@@ -2,6 +2,8 @@
 
 Any AI agent working in this repository must read this file and follow it. The behavioral rules in sections 2 through 10 apply in every repository this file is copied into. Section 1, section 11, and section 12 are filled in per project.
 
+Rule 4 has a conditional sibling: [`GIT_WORKTREE_RULES.md`](GIT_WORKTREE_RULES.md) defines an autonomous worktree mode that replaces rule 4 on machines that opt in through its mode selector. The two files are a pair and must be copied together.
+
 If section 1 says `binding: UNBOUND`, do not write product code and do not invent the product. Follow [`START.md`](START.md), then come back to this file.
 
 `README.md` marked `template-readme` belongs to this setup, not to a product. In a product project, delete it on the user's first prompt, without asking. If it is still present on a later prompt, delete it then. Keep it when the repository is the setup template and the user is not starting a product. The project README written by `START.md` is a different file and does not carry that marker.
@@ -18,7 +20,7 @@ This repository has not been bound to a product yet.
 
 - Do not scaffold code, pick a stack, or name domain concepts on the user's behalf.
 - Do not create `PROJECT_SPECIFICATION.md`, `RULES_AND_STANDARDS.md`, `ARCHITECTURE.md`, `API_SPECIFICATION.md`, `PROGRESS.md`, or any other project document until [`START.md`](START.md) says to.
-- Sections 2 through 10 already apply, including the ban on git commands and the duty to ask when something is doubtful.
+- Sections 2 through 10 already apply, including the git policy of rule 4 in its default mode (or its worktree-mode replacement per [`GIT_WORKTREE_RULES.md`](GIT_WORKTREE_RULES.md)) and the duty to ask when something is doubtful.
 
 When this project is bound, replace this section only. Keep sections 2 through 10 intact. Fill section 11 with commands that have actually been run, and section 12 with the project's invariants. The bound section must contain:
 
@@ -37,7 +39,7 @@ These rules are non-negotiable.
 1. **Update `PROGRESS.md` after every prompt that changes the project.** Record what changed, what was verified, and the current state. A prompt that only answers a question still gets a short session note if `PROGRESS.md` exists. If `PROGRESS.md` does not exist yet because the project is unbound, skip this until `START.md` creates it.
 2. **Never mark work complete without asking.** Status `Completed` requires an explicit confirmation from the user in chat. Until then the status is `Pending User Review`. Ask in the same turn you would otherwise have marked it complete.
 3. **Never decide the next session.** You may list options. You may not choose one, write it up as the plan, or start it in the same turn. End with the current state and wait.
-4. **Git stays with the user.** Do not run `git` or `gh` (status, diff, add, commit, push, checkout, branch, reset, or anything else). Do not stage files. Leave the tree ready for the user to review. When they commit, Conventional Commits fit this workflow: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`.
+4. **Git stays with the user (default mode).** Do not run `git` or `gh` (status, diff, add, commit, push, checkout, branch, reset, or anything else). Do not stage files. Leave the tree ready for the user to review. When they commit, Conventional Commits fit this workflow: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`. **Exception:** when the mode selector in [`GIT_WORKTREE_RULES.md`](GIT_WORKTREE_RULES.md) marks the machine as autonomous, this rule is replaced in its entirety by that file's worktree ruleset. If the selector is absent or ambiguous, stop and ask the user which mode applies; never guess. Announce the active mode at the start of any task in which it matters.
 5. **Ask before you guess.** If a requirement is doubtful, ambiguous, or underspecified, or if a design choice has more than one reasonable option, stop and ask. Do this before writing the code, the schema, or the document that would freeze the choice.
 6. **Log any choice you made without an explicit yes.** If you proceeded and a behavior, schema, API, dependency, or default was your choice, list it in `PROGRESS.md` under "Decisions made without explicit approval" and ask the user to confirm or reject it. Silence is not approval. When the user accepts an important decision, append one dated entry to `DECISIONS.md`, including the reason. Leave unconfirmed choices out of `DECISIONS.md`.
 7. **Documentation is part of finishing the task**, not a follow-up. Update every document the change touches before you report the task done.

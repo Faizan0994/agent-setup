@@ -1,6 +1,6 @@
 # START.md
 
-This file starts a project. Copy it and [`AGENTS.md`](AGENTS.md) into the root of the repository, then tell the agent to follow `START.md`.
+This file starts a project. Copy it, [`AGENTS.md`](AGENTS.md), and [`GIT_WORKTREE_RULES.md`](GIT_WORKTREE_RULES.md) into the root of the repository, then tell the agent to follow `START.md`. `AGENTS.md` and `GIT_WORKTREE_RULES.md` are a pair and must be copied together.
 
 The agent's job in this pass is to learn the product, write it down, bind `AGENTS.md` to it, and open `DECISIONS.md` with the choices that were actually made. The agent does not scaffold code, pick work for a second session, or run git.
 
